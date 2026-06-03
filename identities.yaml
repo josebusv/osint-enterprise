@@ -1,0 +1,19 @@
+# ── Identities to audit ───────────────────────────────────────────────────────
+# Add as many identities as needed. In demo mode all results are simulated.
+
+identities:
+
+  professional:
+    email:    "professional@example.com"
+    username: "dev_user"
+    domain:   "example.com"
+
+  personal:
+    email:    "personal@gmail.com"
+    username: "personal_user"
+    domain:   ""
+
+  corporate:
+    email:    "corp@company.com"
+    username: "company_handle"
+    domain:   "company.com"

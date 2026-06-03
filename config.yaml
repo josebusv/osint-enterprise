@@ -1,0 +1,15 @@
+# ── OSINT Enterprise configuration ───────────────────────────────────────────
+
+# Set demo_mode: true to run without external OSINT tools installed.
+# Mock data simulates realistic findings for demo / portfolio purposes.
+# Override via env var: OSINT_DEMO=true
+demo_mode: true
+
+# Continuous monitoring interval (hours)
+schedule_hours: 24
+
+# Risk scoring weights (used internally — see core/scorer.py for logic)
+risk_weights:
+  email_exposure:    35
+  username_exposure: 25
+  secrets_exposure:  40
