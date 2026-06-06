@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  # ── Audit runner (generates data then exits) ─────────────────────────────
+  audit:
+    build: .
+    entrypoint: ["python", "run_monitor.py"]
+    environment:
+      OSINT_DEMO: "true"
+    volumes:
+      - osint_storage:/app/storage
+    profiles: ["audit"]          # run manually: docker compose --profile audit up audit
+
+  # ── Streamlit dashboard ──────────────────────────────────────────────────
+  dashboard:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      OSINT_DEMO: "true"
+    volumes:
+      - osint_storage:/app/storage
+    depends_on:
+      audit_init:
+        condition: service_completed_successfully
+
+  # ── One-shot audit on first start ────────────────────────────────────────
+  audit_init:
+    build: .
+    entrypoint: ["python", "run_monitor.py"]
+    environment:
+      OSINT_DEMO: "true"
+    volumes:
+      - osint_storage:/app/storage
+
+volumes:
+  osint_storage:
